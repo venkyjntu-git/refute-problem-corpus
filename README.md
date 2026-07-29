@@ -1,10 +1,8 @@
 # Refute Problem Corpus
 
-A static, browsable corpus of **Refute Problems** for CS1 (introductory programming) in C and Python. 
+A static, browsable corpus of **Refute Problems** for Introductory programming in C and Python. 
 
 Every refute problem expected to have : a natural-language task, code that plausibly-but-wrongly solves it, and a concrete counter-example that demonstrates the failure.
-
-**Live site:** enable GitHub Pages on this repo (see below) and it'll be served straight from `index.html` — no build step.
 
 ---
 

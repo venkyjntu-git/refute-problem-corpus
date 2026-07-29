@@ -66,6 +66,45 @@
       "expected_output": "2 1",
       "actual_output": "2 2",
       "explanation": "Assignment is not simultaneous to both variables."
+    },
+    {
+      "id": "P_double_value_004",
+      "language": "python",
+      "topic": "return vs print",
+      "misconception": "`print` inside a function is equivalent to `return`ing the value",
+      "source": "Bosse et al. (2021)",
+      "task": "Write double_value(n) so its result can be used in later arithmetic, e.g. print(double_value(5) + 1) should print 11.",
+      "buggy_code": "def double_value(n):\n    print(n * 2)\n\nresult = double_value(5)\nprint(result + 1)",
+      "counter_example": "double_value(5)",
+      "expected_output": "11",
+      "actual_output": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
+      "explanation": "double_value prints 10 but has no return statement, so it implicitly returns None. result is None, and None + 1 raises a TypeError."
+    },
+    {
+      "id": "C_average_001",
+      "language": "c",
+      "topic": "integer division",
+      "misconception": "Integer division automatically produces a precise decimal result",
+      "source": "Qian & Lehman (2017)",
+      "task": "Write average(a, b) to compute and return the precise average of two integers as a float, e.g. average(5, 2) should give 3.5.",
+      "buggy_code": "float average(int a, int b) {\n    return (a + b) / 2;\n}",
+      "counter_example": "average(5, 2)",
+      "expected_output": "3.5",
+      "actual_output": "3.0",
+      "explanation": "a and b are int, so (a + b) / 2 performs integer division (truncating to 3) before the result is converted to float on return. An operand needs an explicit cast to float before dividing."
+    },
+    {
+      "id": "P_recursion_countdown_005",
+      "language": "python",
+      "topic": "recursion, base case",
+      "misconception": "A recursive function inherently \"knows\" when to stop, without an explicit base case",
+      "source": "Robins (2019); Goldman et al. (2008)",
+      "task": "Write countdown(n) to print the integers from n down to 1, then stop.",
+      "buggy_code": "def countdown(n):\n    print(n)\n    countdown(n - 1)",
+      "counter_example": "countdown(3)",
+      "expected_output": "3\n2\n1",
+      "actual_output": "3\n2\n1\n0\n-1\n-2\n... continues until RecursionError: maximum recursion depth exceeded",
+      "explanation": "There is no base case to stop the recursion, so it keeps decrementing past 1 indefinitely until a RecursionError (stack overflow) occurs."
     }
   ]
 }
