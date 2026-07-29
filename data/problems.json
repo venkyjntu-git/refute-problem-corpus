@@ -61,7 +61,7 @@
       "misconception": "Assignment happens simultaneously to both variables",
       "source": "NA",
       "task": "Swap the values of two variables a and b without losing either value.",
-      "buggy_code": "a = 1\nb = 2\n a = b \n b = a \nprint(a, b)",
+      "buggy_code": "a = 1\nb = 2\na = b\nb = a\nprint(a, b)",
       "counter_example": "",
       "expected_output": "2 1",
       "actual_output": "2 2",
@@ -183,6 +183,19 @@
       "expected_output": "75",
       "actual_output": "100",
       "explanation": "display_health = health copies health's value (100) at that moment; it is not linked to health afterward. Reducing health later does not change display_health, so the print still shows 100."
+    },
+    {
+      "id": "P_process_list_in_function_010",
+      "language": "python",
+      "topic": "reference , mutation",
+      "misconception": "Assigning a list/object variable creates an independent copy",
+      "source": "Sorva (2013); Kaczmarczyk et al. (2010); Ma et al. (2007, 2011)",
+      "task": "Write process_data(data) so that inside the function it can freely modify a working copy of the list without affecting the caller's original list, which the caller still needs unchanged afterward.",
+      "buggy_code": "def process_data(data):\n    backup = data\n    data.append(999)\n    return backup\n\noriginal = [1, 2, 3]\nprocess_data(original)\nprint(original)",
+      "counter_example": "original = [1, 2, 3]; process_data(original)",
+      "expected_output": "[1, 2, 3]",
+      "actual_output": "[1, 2, 3, 999]",
+      "explanation": "backup = data does not copy the list; backup, data, and original all reference the same list object, so data.append(999) mutates the object original also refers to."
     }
   ]
 }
