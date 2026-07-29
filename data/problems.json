@@ -16,7 +16,7 @@
       "explanation": ""
     },
     {
-      "id":"C_num_digits_01",
+      "id":"C_num_digits_01",      
       "language": "c" ,
       "topic": "",
       "misconception": "" , 
@@ -26,6 +26,19 @@
       "counter_example":"n=0" , 
       "expected_output":"1" ,
       "actual_output": "0",
+      "explanation":""
+    },
+    {
+      "id": "",
+      "language":"" ,
+      "topic": "",
+      "misconception": "", 
+      "source": "" ,
+      "task": "" ,
+      "buggy_code": "", 
+      "counter_example":"" , 
+      "expected_output":"" ,
+      "actual_output": "",
       "explanation":""
     }       
   ]
