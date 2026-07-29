@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "description": "Refute Problem corpus for CS1 misconceptions. ID convention: {P|C}_{topic_slug}_{variant_number}, where P = Python, C = C. To add a new problem, append an object to the 'problems' array with the same fields. 'counter_example' should be a concrete input/call that triggers the failure; 'expected_output' is what the task specification requires; 'actual_output' is what the buggy code actually produces.",
+  "description": "Refute Problem corpus for introduction to programming in Python and C. ID convention: {P|C}_{topic_slug}_{variant_number}, where P = Python, C = C. To add a new problem, append an object to the 'problems' array with the same fields. 'counter_example' should be a concrete input/call that triggers the failure; 'expected_output' is what the task specification requires; 'actual_output' is what the buggy code actually produces.",
   "problems": [
     {
       "id": "P_num_digits_001",
@@ -53,6 +53,19 @@
       "expected_output": "False",
       "actual_output": "Invalid Syntax rem = 1",
       "explanation": "rem == 1 for comparison is needed."
+    },
+    {
+      "id": "P_swap_a_b_003",
+      "language": "python",
+      "topic": "assignment and execution order",
+      "misconception": "Assignment happens simultaneously to both variables",
+      "source": "NA",
+      "task": "Swap the values of two variables a and b without losing either value.",
+      "buggy_code": "a = 1\nb = 2\n a=b \n b=a \nprint(a, b)",
+      "counter_example": "",
+      "expected_output": "2 1",
+      "actual_output": "2 2",
+      "explanation": "Assignment is not simultaneous to both variables."
     }
   ]
 }
