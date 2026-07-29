@@ -1,15 +1,15 @@
 /* ============================================================
-   Plain / Minimalist CSS Style
+   Ultra-Plain / Text-First CSS Style
    ============================================================ */
 
-/* --- Base Page Setup --- */
+/* --- Base Body & Typography --- */
 body {
   margin: 0;
-  padding: 20px;
-  font-family: arial, sans-serif;
+  padding: 24px;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 14px;
-  line-height: 1.5;
-  color: #222222;
+  line-height: 1.6;
+  color: #202124;
   background-color: #ffffff;
 }
 
@@ -18,7 +18,7 @@ body {
   margin: 0 auto;
 }
 
-/* --- Navigation & Links --- */
+/* --- Links --- */
 a, 
 .repo-link {
   color: #1a0dab;
@@ -30,32 +30,33 @@ a:hover,
   text-decoration: underline;
 }
 
+/* --- Top Header Bar --- */
 .topbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #dadce0;
 }
 
 .brand-mark {
-  font-weight: bold;
   font-size: 16px;
+  font-weight: bold;
 }
 
 .brand-mark-dim {
-  color: #70757a;
   font-weight: normal;
+  color: #5f6368;
 }
 
 .topbar-right {
   display: flex;
-  gap: 12px;
   align-items: center;
+  gap: 16px;
 }
 
-/* --- Plain Buttons & Filters --- */
+/* --- Buttons & Tabs (Plain Web Style) --- */
 .lang-filter {
   display: inline-flex;
   gap: 4px;
@@ -67,9 +68,9 @@ a:hover,
   font-family: inherit;
   font-size: 13px;
   color: #3c4043;
-  background-color: #f8f9fa;
-  border: 1px solid #f8f9fa;
-  padding: 6px 12px;
+  background: #f8f9fa;
+  border: 1px solid #dadce0;
+  padding: 5px 12px;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -77,35 +78,37 @@ a:hover,
 .lang-btn:hover, 
 .nav-btn:hover:not(:disabled), 
 .reveal-btn:hover {
-  border-color: #dadce0;
+  background: #f1f3f4;
   color: #202124;
 }
 
 .lang-btn.is-active, 
 .nav-btn-primary {
-  background-color: #1a73e8;
+  background: #1a73e8;
   color: #ffffff;
   border-color: #1a73e8;
 }
 
 .nav-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: default;
 }
 
-/* --- Main Content Area --- */
+/* --- Main Section (No Cards/Shadows) --- */
 .card {
-  padding: 0;
   background: transparent;
   border: none;
+  padding: 0;
   box-shadow: none;
+  animation: none;
 }
 
 .card-id-row {
   display: flex;
-  gap: 10px;
   align-items: center;
+  gap: 8px;
   font-size: 12px;
+  margin-bottom: 4px;
 }
 
 .card-id {
@@ -114,37 +117,42 @@ a:hover,
 }
 
 .card-topic {
-  color: #70757a;
+  color: #5f6368;
   text-transform: uppercase;
 }
 
 .card-title {
   font-size: 18px;
-  font-weight: normal;
-  margin: 6px 0 16px 0;
+  font-weight: bold;
+  margin: 4px 0 16px 0;
   color: #202124;
 }
 
-/* --- Section Labels --- */
 .section-label {
   font-size: 12px;
   font-weight: bold;
   text-transform: uppercase;
-  color: #70757a;
-  margin: 16px 0 6px 0;
+  color: #5f6368;
+  margin: 20px 0 6px 0;
+  display: block;
 }
 
-/* --- Code & Preformatted Text --- */
+.section-label::before {
+  display: none; /* Removed accent colored blocks */
+}
+
+/* --- Code & Text Blocks (Plain Borders) --- */
 .code-block, 
 .counter-example, 
-.diagnostic-panel {
+.diagnostic-panel,
+.process-note {
   font-family: monospace;
   font-size: 13px;
-  background-color: #f8f9fa;
+  background: #ffffff;
   border: 1px solid #dadce0;
-  padding: 10px;
   border-radius: 4px;
-  overflow-x: auto;
+  padding: 12px;
+  margin: 6px 0;
 }
 
 .code-block table {
@@ -154,7 +162,7 @@ a:hover,
 
 .code-line-num {
   width: 1%;
-  padding-right: 10px;
+  padding-right: 12px;
   color: #70757a;
   text-align: right;
   border-right: 1px solid #dadce0;
@@ -162,26 +170,22 @@ a:hover,
 }
 
 .code-line-text {
-  padding-left: 10px;
+  padding-left: 12px;
   white-space: pre;
 }
 
 .counter-example {
-  background-color: #fce8e6;
-  border-color: #fad2cf;
-  color: #c5221f;
+  border-color: #d93025;
+  color: #d93025;
 }
 
 .process-note {
-  margin-top: 8px;
-  padding: 8px 12px;
-  background-color: #fef7e0;
-  border: 1px solid #feefc3;
-  color: #b06000;
-  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  border-color: #f2990a;
+  color: #202124;
 }
 
-/* --- Expandable Diagnostic Panel --- */
+/* --- Reveal Diagnostic Panel --- */
 .reveal-btn {
   width: 100%;
   margin-top: 16px;
@@ -190,7 +194,6 @@ a:hover,
 
 .diagnostic-panel {
   display: none;
-  margin-top: 8px;
 }
 
 .diagnostic-panel.is-open {
@@ -199,8 +202,8 @@ a:hover,
 
 .diag-row {
   display: flex;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
 .diag-col {
@@ -212,16 +215,18 @@ a:hover,
   font-size: 11px;
   text-transform: uppercase;
   margin-bottom: 4px;
+  display: block;
 }
 
-.diag-tag.expected { color: #137333; }
-.diag-tag.actual { color: #c5221f; }
+.diag-tag.expected { color: #188038; }
+.diag-tag.actual { color: #d93025; }
 
 .diag-value {
-  padding: 6px;
-  background: #ffffff;
+  padding: 8px;
   border: 1px solid #dadce0;
   white-space: pre-wrap;
+  background: #ffffff;
+  color: #202124;
 }
 
 .diag-explain-label {
@@ -232,24 +237,24 @@ a:hover,
 }
 
 .diag-explain-text {
-  font-family: arial, sans-serif;
-  margin-top: 2px;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #202124;
 }
 
 .diag-meta {
-  margin-top: 10px;
-  padding-top: 6px;
-  font-size: 11px;
-  color: #70757a;
+  margin-top: 12px;
+  padding-top: 8px;
+  font-size: 12px;
+  color: #5f6368;
   border-top: 1px solid #dadce0;
 }
 
-/* --- Progress Bar & Footer --- */
+/* --- Bottom Navigation & Progress --- */
 .controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 24px;
+  margin-top: 30px;
   padding-top: 16px;
   border-top: 1px solid #dadce0;
 }
@@ -257,14 +262,14 @@ a:hover,
 .progress-wrap {
   text-align: center;
   font-size: 12px;
-  color: #70757a;
+  color: #5f6368;
 }
 
 .progress-track {
   height: 4px;
-  width: 150px;
-  background-color: #dadce0;
-  margin: 0 auto 4px auto;
+  width: 160px;
+  background-color: #e8eaed;
+  margin: 0 auto 6px auto;
 }
 
 .progress-fill {
@@ -275,10 +280,10 @@ a:hover,
 
 .kbd-hint, 
 .footer {
-  margin-top: 20px;
+  margin-top: 24px;
   font-size: 12px;
   text-align: center;
-  color: #70757a;
+  color: #5f6368;
 }
 
 kbd, 
