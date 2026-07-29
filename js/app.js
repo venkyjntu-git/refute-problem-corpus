@@ -73,18 +73,18 @@
       '<span class="card-id">' + escapeHtml(p.id) + "</span>" +
       '<span class="card-topic">' + escapeHtml(p.topic || "") + "</span>" +
       "</div>" +
-      '<div class="card-title">' + escapeHtml(p.misconception) + "</div>" +
       '<div class="section-label label-task">Task</div>' +
       '<div class="task-text">' + escapeHtml(p.task) + "</div>" +
       '<div class="section-label label-code">Buggy Code &middot; ' + langLabel(p.language) + "</div>" +
       renderCodeBlock(p.buggy_code) +
       '<div class="section-label label-counter">Sample Counter-Example</div>' +
-      '<div class="counter-example">' + escapeHtml(p.counter_example) + "</div>" +
+      
       '<button class="reveal-btn" id="revealBtn" aria-expanded="false">' +
       '<span>Reveal diagnostic</span>' +
       '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       "</button>" +
       '<div class="diagnostic-panel" id="diagnosticPanel">' +
+      '<div class="counter-example">' + escapeHtml(p.counter_example) + "</div>" +
       '<div class="diag-row">' +
       '<div class="diag-col"><span class="diag-tag expected">Expected output</span>' +
       '<div class="diag-value">' + escapeHtml(p.expected_output) + "</div></div>" +
