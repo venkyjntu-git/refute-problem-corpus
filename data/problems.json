@@ -3,7 +3,7 @@
   "description": "Refute Problem corpus for CS1 misconceptions. ID convention: {P|C}_{topic_slug}_{variant_number}, where P = Python, C = C. To add a new problem, append an object to the 'problems' array with the same fields. 'counter_example' should be a concrete input/call that triggers the failure; 'expected_output' is what the task specification requires; 'actual_output' is what the buggy code actually produces.",
   "problems": [
     {
-      "id": "P_num_digits_01",
+      "id": "P_num_digits_001",
       "language": "python",
       "topic": "strings, integers, type conversion",
       "misconception": "Counting the characters in a number's string form is the same as counting its digits (ignores the sign character in negative numbers)",
@@ -16,7 +16,7 @@
       "explanation": ""
     },
     {
-      "id":"C_num_digits_01",      
+      "id":"C_num_digits_001",      
       "language": "c",
       "topic": "",
       "misconception": "", 
@@ -29,7 +29,7 @@
       "explanation":""
     },
     {
-      "id":"C_odd_or_even_02",      
+      "id":"C_odd_or_even_002",      
       "language": "c",
       "topic": "assignment vs equality",
       "misconception": "Assignment is mathematical equality", 
@@ -42,7 +42,7 @@
       "explanation":"== for equality is needed."
     },
     {
-      "id": "P_odd_or_even_02",
+      "id": "P_odd_or_even_002",
       "language": "python",
       "topic": "assignment vs equality",
       "misconception": "Assignment is mathematical equality",
