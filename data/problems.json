@@ -16,6 +16,19 @@
       "explanation": ""
     },
     {
+      "id":"C_num_digits_01",      
+      "language": "c",
+      "topic": "",
+      "misconception": "", 
+      "source": "NA",
+      "task": "Write a C function num_digits to find the total number of digits in a given integer n." ,
+      "buggy_code": "int num_digits(int n) { \n int result = 0; \nwhile (n) {\n n /= 10;\n result++;\n }\nreturn result; \n}", 
+      "counter_example":"n=0" , 
+      "expected_output":"1" ,
+      "actual_output": "0",
+      "explanation":""
+    },
+    {
       "id": "P_display_health_01",
       "language": "python",
       "topic": "variables, assignment",
