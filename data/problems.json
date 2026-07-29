@@ -61,7 +61,7 @@
       "misconception": "Assignment happens simultaneously to both variables",
       "source": "NA",
       "task": "Swap the values of two variables a and b without losing either value.",
-      "buggy_code": "a = 1\nb = 2\n a=b \n b=a \nprint(a, b)",
+      "buggy_code": "a = 1\nb = 2\n a = b \n b = a \nprint(a, b)",
       "counter_example": "",
       "expected_output": "2 1",
       "actual_output": "2 2",
@@ -157,6 +157,32 @@
       "expected_output": "1, 2, 3",
       "actual_output": "1, 1, 1",
       "explanation": "Every call creates a brand-new local id initialized to 0, so every call returns 1. Persisting a value across calls requires declaring id as static."
+    },
+    {
+      "id": "P_floating_point_arithmetic_008",
+      "language": "python",
+      "topic": "floating point",
+      "misconception": "Floating-point arithmetic behaves exactly like real-number arithmetic",
+      "source": "Qian & Lehman (2017)",
+      "task": "Write check_sum() to print \"Equal\" if adding 0.1 and 0.2 gives 0.3, and \"Not equal\" otherwise, so it correctly reports the mathematical relationship.",
+      "buggy_code": "def check_sum():\n    if 0.1 + 0.2 == 0.3:\n        print(\"Equal\")\n    else:\n        print(\"Not equal\")",
+      "counter_example": "check_sum()",
+      "expected_output": "Equal",
+      "actual_output": "Not equal",
+      "explanation": "Floats can't represent 0.1 and 0.2 exactly in binary; 0.1 + 0.2 evaluates to 0.30000000000000004, which fails the exact == comparison against 0.3."
+    },
+    {
+      "id": "P_variables_assignment_009",
+      "language": "python",
+      "topic": "variables, assignment",
+      "misconception": "Two variables assigned via `=` stay permanently linked",
+      "source": "du Boulay (1986); Qian & Lehman (2017)",
+      "task": "Write a short program that keeps a variable display_health in sync with a player's health: after health is reduced, printing display_health should show the updated value.",
+      "buggy_code": "health = 100\ndisplay_health = health\nhealth = health - 25\nprint(display_health)",
+      "counter_example": "Run as given \u2014 health starts at 100 and is reduced by 25 before printing display_health.",
+      "expected_output": "75",
+      "actual_output": "100",
+      "explanation": "display_health = health copies health's value (100) at that moment; it is not linked to health afterward. Reducing health later does not change display_health, so the print still shows 100."
     }
   ]
 }
