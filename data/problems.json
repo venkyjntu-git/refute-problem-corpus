@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.0",
+  "description": "Refute Problem corpus for Intro to Programming in Python and C. ID convention: {P|C}_{topic_slug}_{variant_number}, where P = Python, C = C. To add a new problem, append an object to the 'problems' array with the same fields. 'counter_example' should be a concrete input/call that triggers the failure; 'expected_output' is what the task specification requires; 'actual_output' is what the buggy code actually produces.",
+  "problems": [
+    {
+      "id": "P_num_digits_01",
+      "language": "python",
+      "topic": "strings, integers, type conversion",
+      "misconception": "Counting the characters in a number's string form is the same as counting its digits (ignores the sign character in negative numbers)",
+      "source": "NA",
+      "task": "Write a Python function num_digits to find the total number of digits in a given integer n.",
+      "buggy_code": "def num_digits(n: int) -> int:
+        return len(str(n))",
+      "counter_example": "n=-1",
+      "expected_output": "1",
+      "actual_output": "2",
+      "explanation": ""
+    }    
+  ]
+}
