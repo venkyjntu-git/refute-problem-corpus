@@ -81,7 +81,7 @@
       "explanation": "double_value prints 10 but has no return statement, so it implicitly returns None. result is None, and None + 1 raises a TypeError."
     },
     {
-      "id": "C_average_001",
+      "id": "C_average_003",
       "language": "c",
       "topic": "integer division",
       "misconception": "Integer division automatically produces a precise decimal result",
@@ -105,6 +105,58 @@
       "expected_output": "3\n2\n1",
       "actual_output": "3\n2\n1\n0\n-1\n-2\n... continues until RecursionError: maximum recursion depth exceeded",
       "explanation": "There is no base case to stop the recursion, so it keeps decrementing past 1 indefinitely until a RecursionError (stack overflow) occurs."
+    },
+    {
+      "id": "C_count_evens_004",
+      "language": "c",
+      "topic": "uninitialized variables",
+      "misconception": "A declared variable already holds a safe default value (e.g., 0)",
+      "source": "Kaczmarczyk et al. (2010)",
+      "task": "Write count_evens(arr, n) to count how many elements of an n-element integer array are even, starting the count at zero.",
+      "buggy_code": "int count_evens(int arr[], int n) {\n    int count;\n    for (int i = 0; i < n; i++) {\n        if (arr[i] % 2 == 0) count++;\n    }\n    return count;\n}",
+      "counter_example": "int arr[] = {2, 4, 6}; count_evens(arr, 3);",
+      "expected_output": "3",
+      "actual_output": "Unpredictable \u2014 count is an uninitialized local variable, so count++ starts counting from whatever garbage value already occupied that memory, not from 0.",
+      "explanation": "C does not automatically initialize local variables to 0. count holds indeterminate garbage until first assigned, so the returned total is unreliable regardless of the array's actual contents."
+    },
+    {
+      "id": "P_range_bounds_006",
+      "language": "python",
+      "topic": "loops, range",
+      "misconception": "Loop range upper bound is inclusive",
+      "source": "Qian & Lehman (2017); McCall & K\u00f6lling (2014)",
+      "task": "Write a function that prints every integer from 1 to n, inclusive.",
+      "buggy_code": "def print_one_to_n(n):\n    for i in range(1, n):\n        print(i)",
+      "counter_example": "print_one_to_n(5)",
+      "expected_output": "1\n2\n3\n4\n5",
+      "actual_output": "1\n2\n3\n4",
+      "explanation": "range(1, 5) generates 1, 2, 3, 4 \u2014 Python's range upper bound is exclusive, so 5 is never produced or printed."
+    },
+    {
+      "id": "P_first_element_007",
+      "language": "python",
+      "topic": "indexing",
+      "misconception": "Array/list indices start at 1",
+      "source": "Qian & Lehman (2017)",
+      "task": "Write first_element(list) to return the first item stored in a list.",
+      "buggy_code": "def first_element(l):\n    return l[1]",
+      "counter_example": "first_element([10, 20, 30])",
+      "expected_output": "10",
+      "actual_output": "20",
+      "explanation": "Python indexing is 0-based; lst[0] is the first element. lst[1] returns the second element instead."
+    },
+    {
+      "id": "C_next_number_005",
+      "language": "c",
+      "topic": "static vs local variables",
+      "misconception": "An ordinary local variable retains its value between separate calls to the function",
+      "source": "Hristova et al. via Simon et al.; Goldman et al. (2008)",
+      "task": "Write next_ticket_id() so each call returns the next ticket number in sequence: 1, then 2, then 3, and so on.",
+      "buggy_code": "int next_ticket_id() {\n    int id = 0;\n    id++;\n    return id;\n}",
+      "counter_example": "next_ticket_id(); next_ticket_id(); next_ticket_id(); (three consecutive calls)",
+      "expected_output": "1, 2, 3",
+      "actual_output": "1, 1, 1",
+      "explanation": "Every call creates a brand-new local id initialized to 0, so every call returns 1. Persisting a value across calls requires declaring id as static."
     }
   ]
 }
