@@ -9,7 +9,7 @@
       "misconception": "Counting the characters in a number's string form is the same as counting its digits (ignores the sign character in negative numbers)",
       "source": "NA",
       "task": "Write a Python function num_digits to find the total number of digits in a given integer n.",
-      "buggy_code": "def num_digits(n: int) -> int:\\n \\t return len(str(n))",
+      "buggy_code": "def num_digits(n: int) -> int:\n    return len(str(n))",
       "counter_example": "n=-1",
       "expected_output": "1",
       "actual_output": "2",
