@@ -27,5 +27,33 @@
       "expected_output":"1" ,
       "actual_output": "0",
       "explanation":""
-    }  ]
+    },
+
+    {
+      "id":"C_odd_or_even_02",      
+      "language": "c",
+      "topic": "assignment vs equality",
+      "misconception": "Assignment is mathematical equality", 
+      "source": "NA",
+      "task": "Write a C function to check whether a number is odd or even." ,
+      "buggy_code": "int odd_or_even(int n) { \n int rem; \n rem = n % 2; \n if (rem = 1) \n return 1; \n else \n return 0; \n}", 
+      "counter_example":"n=2" , 
+      "expected_output":"0" ,
+      "actual_output": "1",
+      "explanation":""
+    },
+    {
+      "id": "P_odd_or_even_02",
+      "language": "python",
+      "topic": "assignment vs equality",
+      "misconception": "Assignment is mathematical equality",
+      "source": "NA",
+      "task": "Write a Python function to check whether a number is odd or even.",
+      "buggy_code": "def odd_or_even(n: int) -> bool:\n    rem = n % 2\n    if rem = 1:\n        return True\n    else:\n        return False",
+      "counter_example": "n=2",
+      "expected_output": "False",
+      "actual_output": "Invalid Syntax rem = 1",
+      "explanation": "rem == 1 for comparison is needed."
+    }
+  ]
 }
