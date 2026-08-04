@@ -48,7 +48,7 @@ Open `data/problems.json` and append a new object to the `problems` array. Use t
   "language": "python",
   "topic": "strings, integers, type conversion",
   "misconception": "Counting the characters in a number's string form is the same as counting its digits (ignores the sign character in negative numbers)",
-  "source_misconception": "General type-conversion misconception (cf. Qian & Lehman, 2017)",
+  "misconception_source": "General type-conversion misconception (cf. Qian & Lehman, 2017)",
   "task": "Write a Python function num_digits to find the total number of digits in a given integer n.",
   "buggy_code": "def num_digits(n: int) -> int:\n    return len(str(n))",
   "correct_code": "def num_digits(n: int) -> int:\n    return len(str(abs(n)))",

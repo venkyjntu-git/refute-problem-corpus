@@ -7,7 +7,7 @@
       "language": "python",
       "topic": "strings, integers, type conversion",
       "misconception": "Counting the characters in a number's string form is the same as counting its digits (ignores the sign character in negative numbers)",
-      "misconception_source": "NA",
+      "misconception_source": "General type-conversion misconception (cf. Qian & Lehman, 2017)",
       "task": "Write a Python function num_digits to find the total number of digits in a given integer n.",
       "buggy_code": "def num_digits(n: int) -> int:\n    return len(str(n))",
       "correct_code": "def num_digits(n: int) -> int:\n    return len(str(abs(n)))",
@@ -21,7 +21,7 @@
       "language": "c",
       "topic": "",
       "misconception": "", 
-      "misconception_source": "NA",
+      "misconception_source": "",
       "task": "Write a C function num_digits to find the total number of digits in a given integer n." ,
       "buggy_code": "int num_digits(int n) { \n int result = 0; \nwhile (n) {\n n /= 10;\n result++;\n }\nreturn result; \n}", 
       "correct_code": "int num_digits(int n) { \n int result = 0; if(n == 0) \n return 1; \nwhile (n) {\n n /= 10;\n result++;\n }\nreturn result; \n}",
@@ -29,6 +29,20 @@
       "expected_behaviour":"1" ,
       "actual_behaviour": "0",
       "explanation":""
+    },
+    {
+      "id": "C_average_003",
+      "language": "c",
+      "topic": "integer division",
+      "misconception": "Integer division automatically produces a precise decimal result",
+      "misconception_source": "Qian & Lehman (2017)",
+      "task": "Write average(a, b) to compute and return the precise average of two integers as a float, e.g. average(5, 2) should give 3.5.",
+      "buggy_code": "float average(int a, int b) {\n    return (a + b) / 2;\n}",
+      "correct_code": "",
+      "counter_example": "average(5, 2)",
+      "expected_behaviour": "3.5",
+      "actual_behaviour": "3.0",
+      "explanation": "a and b are int, so (a + b) / 2 performs integer division (truncating to 3) before the result is converted to float on return. An operand needs an explicit cast to float before dividing."
     },
     {
       "id":"C_odd_or_even_002",      
@@ -71,20 +85,6 @@
       "expected_behaviour": "11",
       "actual_behaviour": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
       "explanation": "double_value prints 10 but has no return statement, so it implicitly returns None. result is None, and None + 1 raises a TypeError."
-    },
-    {
-      "id": "C_average_003",
-      "language": "c",
-      "topic": "integer division",
-      "misconception": "Integer division automatically produces a precise decimal result",
-      "misconception_source": "Qian & Lehman (2017)",
-      "task": "Write average(a, b) to compute and return the precise average of two integers as a float, e.g. average(5, 2) should give 3.5.",
-      "buggy_code": "float average(int a, int b) {\n    return (a + b) / 2;\n}",
-      "correct_code": "",
-      "counter_example": "average(5, 2)",
-      "expected_behaviour": "3.5",
-      "actual_behaviour": "3.0",
-      "explanation": "a and b are int, so (a + b) / 2 performs integer division (truncating to 3) before the result is converted to float on return. An operand needs an explicit cast to float before dividing."
     },
     {
       "id": "P_recursion_countdown_005",
