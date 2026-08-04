@@ -24,7 +24,7 @@
       "misconception_source": "NA",
       "task": "Write a C function num_digits to find the total number of digits in a given integer n." ,
       "buggy_code": "int num_digits(int n) { \n int result = 0; \nwhile (n) {\n n /= 10;\n result++;\n }\nreturn result; \n}", 
-      "correct_code": "",
+      "correct_code": "int num_digits(int n) { \n int result = 0; if(n == 0) \n return 1; \nwhile (n) {\n n /= 10;\n result++;\n }\nreturn result; \n}",
       "counter_example":"n=0" , 
       "expected_behaviour":"1" ,
       "actual_behaviour": "0",
@@ -43,20 +43,6 @@
       "expected_behaviour":"0" ,
       "actual_behaviour": "1",
       "explanation":"== for equality is needed."
-    },
-    {
-      "id": "P_odd_or_even_002",
-      "language": "python",
-      "topic": "assignment vs equality",
-      "misconception": "Assignment is mathematical equality",
-      "misconception_source": "NA",
-      "task": "Write a Python function to check whether a number is odd or even.",
-      "buggy_code": "def odd_or_even(n: int) -> bool:\n    rem = n % 2\n    if rem = 1:\n        return True\n    else:\n        return False",
-      "correct_code": "",
-      "counter_example": "n=2",
-      "expected_behaviour": "False",
-      "actual_behaviour": "Invalid Syntax rem = 1",
-      "explanation": "rem == 1 for comparison is needed."
     },
     {
       "id": "P_swap_a_b_003",
