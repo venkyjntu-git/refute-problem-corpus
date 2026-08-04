@@ -51,23 +51,7 @@
   }
 
   function renderProblem(p) {
-    if (p.type === "process-note") {
-      card.innerHTML =
-        '<div class="card-id-row">' +
-        '<span class="card-id">' + escapeHtml(p.id) + "</span>" +
-        '<span class="card-topic">' + escapeHtml(p.topic || "") + "</span>" +
-        "</div>" +
-        '<div class="card-title">' + escapeHtml(p.misconception) + "</div>" +
-        '<div class="process-note">' +
-        "<strong>Not a standard Refute Problem.</strong> " +
-        escapeHtml(p.explanation) +
-        "</div>" +
-        '<div class="diag-meta" style="margin-top:16px;">Source: ' +
-        escapeHtml(p.source || "") +
-        "</div>";
-      return;
-    }
-
+    
     card.innerHTML =
       '<div class="card-id-row">' +
       '<span class="card-id">' + escapeHtml(p.id) + "</span>" +
@@ -85,15 +69,16 @@
       '<div class="section-label label-counter">Sample Counter-Example</div>' +
       '<div class="counter-example">' + escapeHtml(p.counter_example) + "</div>" +
       '<div class="diag-row">' +
-      '<div class="diag-col"><span class="diag-tag expected">Expected output</span>' +
-      '<div class="diag-value">' + escapeHtml(p.expected_output) + "</div></div>" +
-      '<div class="diag-col"><span class="diag-tag actual">Actual output</span>' +
-      '<div class="diag-value">' + escapeHtml(p.actual_output) + "</div></div>" +
-      "</div>" +
+      '<div class="diag-col"><span class="diag-tag expected">Expected behaviour</span>' +
+      '<div class="diag-value">' + escapeHtml(p.expected_behaviour) + "</div></div>" +
+      '<div class="diag-col"><span class="diag-tag actual">Actual behaviour</span>' +
+      '<div class="diag-value">' + escapeHtml(p.actual_behaviour) + "</div></div>" +
+      "</div>" +'<div class="section-label label-code">Correct Code &middot; ' + langLabel(p.language) + "</div>" +
+      renderCodeBlock(p.correct_code) +
       '<div class="diag-explain-label">$ explain --why-it-fails</div>' +
       '<div class="diag-explain-text">' + escapeHtml(p.explanation) + "</div>" +
       '<div class="diag-meta">Misconception: ' + escapeHtml(p.misconception) +
-      "<br>Source: " + escapeHtml(p.source || "") + "</div>" +
+      "<br>Source: " + escapeHtml(p.misconception_source || "") + "</div>" +
       "</div>";
 
     const revealBtn = document.getElementById("revealBtn");
