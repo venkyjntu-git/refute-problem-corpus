@@ -3,9 +3,37 @@
   "description": "Refute Problem corpus for introduction to programming in Python and C. ID convention: {P|C}_{topic_slug}_{variant_number}, where P = Python, C = C. To add a new problem, append an object to the 'problems' array with the same fields. 'counter_example' should be a concrete input/call that triggers the failure; 'expected_behaviour' is what the task specification requires; 'actual_behaviour' is what the buggy code actually produces.",
   "problems": [
     {
-      "id": "P_num_digits_001",
+  "id": "P_leap_year_001",
+  "language": "python",
+  "topic": "Conditionals, Data type: boolean",
+  "misconception": "precedence does not matter in logical operators",
+  "misconception_source": "General logical-operator and operator-precedence misconception",
+  "task": "Write a Python program to check whether a given year is a leap year or not. A leap year is a year that has one extra day in February, making the year 366 days long instead of the usual 365 days.",
+  "buggy_code": "def is_leap_year(year: int) -> bool:\n    return (year % 400 == 0 or year % 4 == 0) and year % 100 != 0",
+  "correct_code": "def is_leap_year(year: int) -> bool:\n    return year % 400 == 0 or (year % 4 == 0 and year % 100 != 0)",
+  "counter_example": "year=2000",
+  "expected_behaviour": "True",
+  "actual_behaviour": "False",
+  "explanation": "The buggy code incorrectly requires a year to not be divisible by 100 even when it is divisible by 400. The year 2000 is divisible by 400 and is therefore a leap year, but the buggy condition rejects it because 2000 is also divisible by 100."
+},
+ {
+    "id": "P_perfect_number_002",
+    "language": "python",
+    "topic": "loop, conditional",
+    "misconception": "A number is a perfect number when the sum of its proper divisors is equal to the number itself, but the number itself is incorrectly included as a divisor.",
+    "misconception_source": "General divisor/factor definition misconception",
+    "task": "Write a Python program to check whether a given number is a perfect number or not. A perfect number is a number that is equal to the sum of all its proper positive divisors.",
+    "buggy_code": "def is_perfect_number(n: int) -> bool:\n    total = 0\n    for i in range(1, n + 1):\n        if n % i == 0:\n            total += i\n    return total == n",
+    "correct_code": "def is_perfect_number(n: int) -> bool:\n    if n <= 1:\n        return False\n    total = 0\n    for i in range(1, n):\n        if n % i == 0:\n            total += i\n    return total == n",
+    "counter_example": "n=6",
+    "expected_behaviour": "True",
+    "actual_behaviour": "False",
+    "explanation": "A perfect number is equal to the sum of its proper divisors, excluding the number itself. The proper divisors of 6 are 1, 2, and 3, whose sum is 6. The buggy program iterates through range(1, n + 1), includes n itself as a divisor, and therefore computes 1 + 2 + 3 + 6 = 12 instead of 6."
+  },
+    {
+      "id": "P_num_digits_002",
       "language": "python",
-      "topic": "strings, integers, type conversion",
+      "topic": "Data type: string, Data type: number",
       "misconception": "Counting the characters in a number's string form is the same as counting its digits (ignores the sign character in negative numbers)",
       "misconception_source": "General type-conversion misconception (cf. Qian & Lehman, 2017)",
       "task": "Write a Python function num_digits to find the total number of digits in a given integer n.",
@@ -33,7 +61,7 @@
     {
       "id": "C_average_003",
       "language": "c",
-      "topic": "integer division",
+      "topic": "Data type: integer",
       "misconception": "Integer division automatically produces a precise decimal result",
       "misconception_source": "Qian & Lehman (2017)",
       "task": "Write average(a, b) to compute and return the precise average of two integers as a float, e.g. average(5, 2) should give 3.5.",
