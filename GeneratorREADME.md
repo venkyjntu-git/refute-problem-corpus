@@ -1,81 +1,209 @@
-# 🧩 Refute Problem Corpus - AI Generator
+# Refute Problem Generator
 
-An interactive, AI-powered Streamlit web application designed for computer science educators to generate, test, moderate, and manage a structured **Refute Problem Corpus**. 
-
-The app leverages **Gemini 3.6 Flash** with dynamic few-shot prompting, schema-constrained structured output (via Pydantic), and topic-aware example sampling.
+An AI-assisted Streamlit application for generating Refute Problems for introductory programming in Python and C. It uses the existing corpus as few-shot examples, generates a structured candidate with Gemini, and allows instructor review before saving it to the corpus.
 
 ---
 
-## 📋 Table of Contents
-- [Features](#-features)
-- [List of Topics](#-list-of-topics)
-- [How Generation Works](#-how-generation-works)
-  - [System Prompt Structure](#system-prompt-structure)
-  - [Procedure for Generation](#procedure-for-generation)
-- [💻 Local Installation & Setup](#-local-installation--setup)
-  - [1. Prerequisites](#1-prerequisites)
-  - [2. Clone or Create Project Directory](#2-clone-or-create-project-directory)
-  - [3. Create and Activate Virtual Environment](#3-create-and-activate-virtual-environment)
-  - [4. Install Required Packages](#4-install-required-packages)
-  - [5. Configure Environment Variables (`.env`)](#5-configure-environment-variables-env)
-  - [6. Set Up Corpus File Structure](#6-set-up-corpus-file-structure)
-  - [7. Command for Running the Application](#7-command-for-running-the-application)
-- [Corpus Data Schema](#-corpus-data-schema)
-- [Directory Structure](#-directory-structure)
+## 1. Input → Corpus Examples → Prompt
 
----
+The instructor provides **language, topic(s), pedagogical focus, and an optional task description or classroom observation**.
 
-## ✨ Features
-* **Dynamic Few-Shot Prompting**: Automatically pulls up to 2 existing problems matching both the target language and topic from `data/problems.json` to guide the model's output formatting.
-* **Support for Multi-Topic Tagging**: Select from predefined topics or create custom topics on the fly using native `st.multiselect(accept_new_options=True)`.
-* **Three Pedagogical Focus Options**:
-  1. *Conceptual Misconception* (populates the `misconception` field).
-  2. *Incorrect Reasoning* (allows empty `misconception` field).
-  3. *Common Programming Mistake* (allows empty `misconception` field).
-* **Live Python Sandbox Verification**: Test-run `buggy_code` and `correct_code` against `counter_example` live in the browser.
-* **ID Collision Prevention**: Automatically appends a unique numeric suffix if a generated ID already exists in `data/problems.json`.
-* **Corpus Search & Download**: Filter existing problems in the sidebar by language/topic and export `data/problems.json` with one click.
+The generator then searches `data/problems.json` and selects up to **two relevant existing problems**, prioritizing:
 
----
+1. Same language + topic
+2. Same language
+3. Other corpus problems
 
-## 🏷️ List of Topics
+These examples are used as **few-shot context** so the model follows the corpus's existing problem structure and style.
 
-The application includes a predefined taxonomy of 15 CS core topics. Users can select single or multiple topics, as well as type custom topics directly into the selector:
-
-1. **Syntax**
-2. **Assignment**
-3. **Data type: number**
-4. **Data type: boolean**
-5. **Math**
-6. **Logic**
-7. **Data type: string**
-8. **Data type: array**
-9. **Data type: tuple**
-10. **Data type: dict**
-11. **Conditional**
-12. **Loop**
-13. **Nested loop**
-14. **Function**
-15. **Recursion**
-
----
-
-## ⚙️ How Generation Works
-
-### System Prompt Structure
-The system prompt enforces strict pedagogical rules and provides dynamic corpus context:
+The final Gemini request has three parts:
 
 ```text
-You are an expert computer science instructor creating problems for a Refute Problem Corpus.
+System Instruction
+        +
+Few-Shot Corpus Examples
+        +
+Instructor Request
+```
 
-Target Category for this question: **{CATEGORY}**
+### System Instruction
 
-Rules:
-1. Conceptual Misconception: Fill out the `misconception` field with the underlying wrong belief.
-2. Incorrect Reasoning / Common Programming Mistake: You MAY leave the `misconception` field as an empty string ("") or briefly state the flaw.
-3. Keep code realistic, clean, and format line breaks properly using (\n).
-4. Follow the structural style, tone, and formatting density of the provided corpus examples below.
+The system prompt establishes Gemini's role and the rules for generating a Refute Problem.
 
-### FEW-SHOT EXAMPLES FROM EXISTING CORPUS:
-[Example 1 JSON]
-[Example 2 JSON]
+Conceptually, it specifies:
+
+```text
+You are an expert computer science instructor creating
+problems for a Refute Problem Corpus.
+
+Target category:
+{Conceptual Misconception /
+ Incorrect Reasoning /
+ Common Programming Mistake}
+
+Generate an introductory programming problem containing:
+- a clear task,
+- plausible but incorrect code,
+- correct code,
+- a concrete counter-example,
+- expected behaviour,
+- actual behaviour,
+- and an explanation of the failure.
+
+For Conceptual Misconception:
+identify the underlying incorrect belief.
+
+For Incorrect Reasoning or Common Programming Mistake:
+the misconception field may be empty or describe the underlying flaw.
+
+Keep code realistic, clean, and properly formatted.
+Follow the structure and style of the supplied corpus examples.
+```
+
+The selected corpus problems are inserted into the prompt as examples.
+
+The instructor's request is then appended with the selected:
+
+```text
+Language
+Topic(s)
+Pedagogical Focus
+Task / Observation
+```
+
+The model therefore generates a **new problem based on both the instructor's request and the existing corpus** rather than generating independently.
+
+---
+
+## 2. Structured Generation → Validation → Review
+
+Gemini is instructed to return one structured Refute Problem containing:
+
+```text
+id
+language
+topic
+misconception
+misconception_source
+task
+buggy_code
+correct_code
+counter_example
+expected_behaviour
+actual_behaviour
+explanation
+```
+
+The response is validated using **Pydantic** before being displayed.
+
+For Python problems, the instructor can additionally execute the buggy and correct code against the counter-example to verify the generated behaviour.
+
+The instructor can edit the generated fields and either:
+
+* **Accept** → save to `data/problems.json`
+* **Reject** → discard the candidate
+
+AI output is therefore treated as a **candidate for instructor moderation**, not as automatically validated corpus content.
+
+---
+
+## 3. Installation and Running
+
+### Prerequisites
+
+Install:
+
+* Python 3.9+
+* Git
+* Gemini API key
+
+### Clone the repository
+
+```bash
+git clone https://github.com/venkyjntu-git/refute-problem-corpus.git
+cd refute-problem-corpus
+```
+
+### Create and activate a virtual environment
+
+**Linux / macOS**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+**Windows**
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+### Install dependencies
+
+```bash
+pip install streamlit python-dotenv google-genai pydantic
+```
+
+### Configure the Gemini API key
+
+Create `.env` in the repository root:
+
+```text
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
+
+Do not commit `.env` to the repository.
+
+### Start the generator
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed by Streamlit, normally:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## 4. Files and Generation Flow
+
+The generator uses two primary files:
+
+```text
+refute-problem-corpus/
+├── app.py
+│   └── Streamlit AI generator
+│
+├── data/
+│   └── problems.json
+│       └── Existing and accepted Refute Problems
+│
+└── GeneratorREADME.md
+```
+
+The complete generation flow is:
+
+```text
+Instructor Input
+      ↓
+Retrieve up to 2 corpus examples
+      ↓
+System Prompt + Few-Shot Examples + Instructor Request
+      ↓
+Gemini Structured Output
+      ↓
+Pydantic Validation
+      ↓
+Instructor Review / Python Test
+      ↓
+Accept
+      ↓
+data/problems.json
+```
+
+**The corpus is both the source of few-shot examples and the destination for instructor-approved generated problems.**
