@@ -78,7 +78,7 @@
       '<div class="diag-explain-label">$ explain --why-it-fails</div>' +
       '<div class="diag-explain-text">' + escapeHtml(p.explanation) + "</div>" +
       '<div class="diag-meta">Misconception: ' + escapeHtml(p.misconception) +
-      "<br>Source: " + escapeHtml(p.misconception_source || "") + "</div>" +
+      "<br>misconception source: " + escapeHtml(p.misconception_source || "") + "</div>" +
       "</div>";
 
     const revealBtn = document.getElementById("revealBtn");
