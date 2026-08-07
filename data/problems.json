@@ -3,6 +3,77 @@
   "description": "Refute Problem corpus for introduction to programming in Python and C. ID convention: {P|C}_{topic_slug}_{variant_number}, where P = Python, C = C. To add a new problem, append an object to the 'problems' array with the same fields. 'counter_example' should be a concrete input/call that triggers the failure; 'expected_behaviour' is what the task specification requires; 'actual_behaviour' is what the buggy code actually produces.",
   "problems": [
     {
+    "id": "P_is_prime_006",
+    "language": "python",
+    "topic": "Loop, Conditional",
+    "misconception": "",
+    "misconception_source": "",
+    "task": "Write a Python function is_prime to check whether a given integer n is a prime number or not.Test for divisors only up to the n-1, as any composite number will have at least one factor in this range.",
+    "buggy_code": "def is_prime(n: int) -> bool:\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True",
+    "correct_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True",
+    "counter_example": "n=1",
+    "expected_behaviour": "False",
+    "actual_behaviour": "True",
+    "explanation": "For n=1, range(2, 1) is empty, so the for loop body never executes and the function falls through to 'return True'. The same happens for n=0 and negative numbers. The buggy code never explicitly rejects values less than 2, so it wrongly treats them as prime."
+  },
+  {
+    "id": "P_is_prime_022",
+    "language": "python",
+    "topic": "Loop, Conditional",
+    "misconception": "",
+    "misconception_source": "",
+    "task": "Write a Python function is_prime to check whether a given integer n is a prime number or not.Test for divisors only up to the n-1, as any composite number will have at least one factor in this range.",
+    "buggy_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n        return True",
+    "correct_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True",
+    "counter_example": "n=9",
+    "expected_behaviour": "False",
+    "actual_behaviour": "True",
+    "explanation": "For n=9, as it is not divible by 2  return True, for all composite odd numbers it returns True"
+  },
+    {
+    "id": "P_prime_check_021",
+    "language": "python",
+    "topic": "Loop, Conditional",
+    "misconception": "",
+    "misconception_source": "",
+    "task": "Write a Python function named is_prime to check if an integer n is prime number or not. Test for divisors only up to the square root of n, as any composite number will have at least one factor in this range.",
+    "buggy_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    sqrtofn=int(n**0.5)\n    for i in range(2, sqrtofn):\n        if n % i == 0:\n            return False\n    return True",
+    "correct_code":"def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    sqrtofn=int(n**0.5)\n    for i in range(2, sqrtofn+1):\n        if n % i == 0:\n            return False\n    return True",
+    "counter_example": "n=9",
+    "expected_behaviour": "False",
+    "actual_behaviour": "True",
+    "explanation": "The buggy program uses a strict less-than condition and therefore does not test the square root itself. For n=9, the square root is 3, and 3 is a divisor of 9. Since the loop stops before testing 3, the program incorrectly identifies 9 as prime."
+  },
+  {
+    "id": "P_prime_check_023",
+    "language": "python",
+    "topic": "Loop, Conditional",
+    "misconception": "",
+    "misconception_source": "",
+    "task": "Write a Python function is_prime to determine whether a given integer n is a prime number. To improve efficiency, check divisibility by 2 separately and then test only odd candidate divisors up to the square root of n.",
+    "buggy_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n % 2 == 0:\n        return False\n    for i in range(3,sqrtofn+1,2):\n         if n % i == 0:\n            return False\n    return True",
+    "correct_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    for i in range(3,sqrtofn+1,2):\n         if n % i == 0:\n            return False\n    return True",
+    "counter_example": "n=2",
+    "expected_behaviour": "True",
+    "actual_behaviour": "False",
+    "explanation": "The number 2 is the only even prime, so it must be handled separately, while other even numbers must be rejected."
+  },
+  {
+  "id": "P_prime_check_024",
+  "language": "python",
+  "topic": "Loop, Conditional",
+  "misconception": "",
+  "misconception_source": "",
+  "task": "Write a Python program to check whether a given number from 1 to 100 is a prime number or not. To make the check efficient, use the prime numbers less than or equal to the square root of the given number as possible divisors.",
+  "buggy_code": "primelist = [2, 3, 5, 7]\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in primelist:\n        if n % i == 0:\n            return False\n    return True\nx = int(input('enter a number'))\nif is_prime(x):\n    print('Prime number')\nelse:\n    print('Not a Prime number')",
+  "correct_code": "primelist = [2, 3, 5, 7]\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n in primelist:\n        return True\n    for i in primelist:\n        if n % i == 0:\n            return False\n    return True\nx = int(input('enter a number'))\nif is_prime(x):\n    print('Prime number')\nelse:\n    print('Not a Prime number')",
+  "counter_example": "n=5",
+  "expected_behaviour": "Not a Prime number",
+  "actual_behaviour": "Prime number",
+  "explanation": "It misses out 2,3,5,7"
+},
+
+    {
   "id": "P_leap_year_001",
   "language": "python",
   "topic": "Conditionals, Data type: boolean",
@@ -72,20 +143,7 @@
       "actual_behaviour": "2",
       "explanation": "str(n) includes the '-' character for negative numbers, so len(str(n)) counts the sign as if it were a digit. A correct implementation should count digits based on abs(n), with a special case for n == 0."
     },
-  {
-    "id": "P_is_prime_006",
-    "language": "python",
-    "topic": "Loop, Conditional",
-    "misconception": "",
-    "misconception_source": "",
-    "task": "Write a Python function is_prime to check whether a given integer n is a prime number or not.",
-    "buggy_code": "def is_prime(n: int) -> bool:\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True",
-    "correct_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    for i in range(2, n):\n        if n % i == 0:\n            return False\n    return True",
-    "counter_example": "n=1",
-    "expected_behaviour": "False",
-    "actual_behaviour": "True",
-    "explanation": "For n=1, range(2, 1) is empty, so the for loop body never executes and the function falls through to 'return True'. The same happens for n=0 and negative numbers. The buggy code never explicitly rejects values less than 2, so it wrongly treats them as prime."
-  },
+  
   {
     "id": "P_factorial_007",
     "language": "python",
@@ -283,6 +341,7 @@
   "actual_behaviour": "False",
   "explanation": "list.reverse() reverses the list in place and always returns None, not the reversed list. So 'lst == lst.reverse()' actually evaluates as 'lst == None', which is always False regardless of the input, even for a genuine palindrome like [1, 2, 1]. To get a new reversed list without this side effect, one should use reversed(lst) (or the slice lst[::-1]) instead of lst.reverse()."
 },
+  
     {
       "id":"C_num_digits_001",      
       "language": "c",
@@ -464,6 +523,20 @@
       "expected_behaviour": "[1, 2, 3]",
       "actual_behaviour": "[1, 2, 3, 999]",
       "explanation": "backup = data does not copy the list; backup, data, and original all reference the same list object, so data.append(999) mutates the object original also refers to."
-    }
+    },
+     {
+    "id": "P_prime_check_025",
+    "language": "python",
+    "topic": "recursion, Loop",
+    "misconception": "",
+    "misconception_source": "",
+    "task": "Write a Python function is_prime to determine whether a given integer n is a prime number. To improve efficiency, test divisibility only by prime candidate divisors up to the square root of n.",
+    "buggy_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    i = 3\n    while i < int(n ** 0.5):\n        if is_prime(i) and n % i == 0:\n            return False\n        i += 2\n    return True",
+    "correct_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    i = 3\n    while i <= int(n ** 0.5):\n        if is_prime(i) and n % i == 0:\n            return False\n        i += 2\n    return True",
+    "counter_example": "n=25",
+    "expected_behaviour": "False",
+    "actual_behaviour": "True",
+    "explanation": "The buggy program excludes the square-root candidate from its search by using '<' instead of '<='. For 25, the relevant prime divisor is 5, which is exactly the square root of 25. Because 5 is never tested, the program incorrectly reports that 25 is prime."
+  }
   ]
 }
