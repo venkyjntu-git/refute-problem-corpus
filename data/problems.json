@@ -17,7 +17,7 @@
     "explanation": "For n=1, range(2, 1) is empty, so the for loop body never executes and the function falls through to 'return True'. The same happens for n=0 and negative numbers. The buggy code never explicitly rejects values less than 2, so it wrongly treats them as prime."
   },
   {
-    "id": "P_is_prime_022",
+    "id": "P_is_prime_021",
     "language": "python",
     "topic": "Loop, Conditional",
     "misconception": "",
@@ -31,7 +31,7 @@
     "explanation": "For n=9, as it is not divible by 2  return True, for all composite odd numbers it returns True"
   },
     {
-    "id": "P_prime_check_021",
+    "id": "P_prime_check_022",
     "language": "python",
     "topic": "Loop, Conditional",
     "misconception": "",
@@ -59,6 +59,20 @@
     "explanation": "The number 2 is the only even prime, so it must be handled separately, while other even numbers must be rejected."
   },
   {
+  "id": "P_prime_check__025",
+  "language": "python",
+  "topic": "recursion, operators",
+  "misconception": "",
+  "misconception_source": "",
+  "task": "Write a recursive Python function is_prime that checks whether a given integer n is a prime number, using odd candidate divisors up to sqrt(n) and recursively verifying that each candidate divisor is itself prime before treating it as a valid factor.",
+  "buggy_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    sqrtofn = int(n ** 0.5)\n    for i in range(3, sqrtofn + 1, 2):\n        if n % i == 0 and is_prime(n):\n            return False\n    return True",
+  "correct_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    sqrtofn = int(n ** 0.5)\n    for i in range(3, sqrtofn + 1, 2):\n        if is_prime(i) and n % i == 0:\n            return False\n    return True",
+  "counter_example": "n=9",
+  "expected_behaviour": "False",
+  "actual_behaviour": "RecursionError: maximum recursion depth exceeded",
+  "explanation": "The buggy code checks 'n % i == 0' before 'is_prime(n)', and also mistakenly recurses on n instead of i. Because 'and' short-circuits, is_prime(n) is only evaluated when n % i == 0 is already True only when a real factor i has been found. For every prime input, no such i ever exists, so is_prime(n) is never called and the function happens to return the correct True for all primes, masking the bug entirely. But for a composite input like n=9, the loop finds i=3 where 9 % 3 == 0, and only then does it evaluate is_prime(n) -- which calls is_prime(9) again with the identical argument, re-enters the same loop, finds the same factor, and recurses infinitely, crashing with a RecursionError instead of returning False."
+},
+  {
   "id": "P_prime_check_024",
   "language": "python",
   "topic": "Loop, Conditional",
@@ -71,6 +85,21 @@
   "expected_behaviour": "Not a Prime number",
   "actual_behaviour": "Prime number",
   "explanation": "It misses out 2,3,5,7"
+},
+
+{
+  "id": "P_sieve_prime_check__026",
+  "language": "python",
+  "topic": "Loops, Conditional",
+  "misconception": "",
+  "misconception_source": "",
+  "task": "Write a Python program that builds a list of prime numbers up to sqrt(x) and uses that list to determine whether a user-provided integer x is prime.",
+  "buggy_code": "primelist = []\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n in primelist:\n        return True\n    for i in primelist:\n        if n % i == 0:\n            return False\n    return True\n\nx = int(input('enter a number'))\nsqrtofn = int(x**0.5)\nfor i in range(3, sqrtofn + 1):\n    if is_prime(i):\n        primelist.append(i)\nif is_prime(x):\n    print('Prime number')\nelse:\n    print('Not a Prime number')",
+  "correct_code": "primelist = []\ndef is_prime(n):\n    if n < 2:\n        return False\n    if n in primelist:\n        return True\n    for i in primelist:\n        if n % i == 0:\n            return False\n    return True\n\nx = int(input('enter a number'))\nsqrtofn = int(x**0.5)\nfor i in range(2, sqrtofn + 1):\n    if is_prime(i):\n        primelist.append(i)\nif is_prime(x):\n    print('Prime number')\nelse:\n    print('Not a Prime number')",
+  "counter_example": "x=16",
+  "expected_behaviour": "Not a Prime number",
+  "actual_behaviour": "Prime number",
+  "explanation": "The sieve-building loop starts at 3 instead of 2, so 2 is never tested and never appended to primelist. As a result, primelist never contains the factor 2, and every even composite number's divisibility by 2 is never checked"
 },
 
     {
@@ -523,20 +552,6 @@
       "expected_behaviour": "[1, 2, 3]",
       "actual_behaviour": "[1, 2, 3, 999]",
       "explanation": "backup = data does not copy the list; backup, data, and original all reference the same list object, so data.append(999) mutates the object original also refers to."
-    },
-     {
-    "id": "P_prime_check_025",
-    "language": "python",
-    "topic": "recursion, Loop",
-    "misconception": "",
-    "misconception_source": "",
-    "task": "Write a Python function is_prime to determine whether a given integer n is a prime number. To improve efficiency, test divisibility only by prime candidate divisors up to the square root of n.",
-    "buggy_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    i = 3\n    while i < int(n ** 0.5):\n        if is_prime(i) and n % i == 0:\n            return False\n        i += 2\n    return True",
-    "correct_code": "def is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    i = 3\n    while i <= int(n ** 0.5):\n        if is_prime(i) and n % i == 0:\n            return False\n        i += 2\n    return True",
-    "counter_example": "n=25",
-    "expected_behaviour": "False",
-    "actual_behaviour": "True",
-    "explanation": "The buggy program excludes the square-root candidate from its search by using '<' instead of '<='. For 25, the relevant prime divisor is 5, which is exactly the square root of 25. Because 5 is never tested, the program incorrectly reports that 25 is prime."
-  }
+    }
   ]
 }
